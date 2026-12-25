@@ -23,6 +23,8 @@
   --warn: #C77700;
   --ring-track: #E8EAEE;
   --ring-fill: #111214;
+  --stamp: #C0261C;
+  --stamp-bg: rgb(255 255 255 / 0.92);
   --radius-card: 20px;
   --radius-sm: 12px;
 }
@@ -43,6 +45,8 @@
     --warn: #F0A83C;
     --ring-track: rgb(255 255 255 / 0.12);
     --ring-fill: #F4F5F7;
+    --stamp: #FF6B5E;
+    --stamp-bg: rgb(27 29 34 / 0.9);
   }
 }
 
@@ -385,21 +389,133 @@ body {
   color: var(--on-key);
 }
 
-/* Complete banner */
-.complete-banner {
-  display: none;
-  margin-top: 12px;
-  background: var(--ok-bg);
-  color: var(--ok);
-  border-radius: var(--radius-sm);
-  padding: 12px 14px;
-  font-size: 14px;
-  font-weight: 600;
-  text-align: center;
+.chip-test {
+  background: transparent;
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--faint);
 }
 
-.complete-banner.show {
-  display: block;
+/* Success summary */
+.summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.summary-cell {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 12px 14px 11px;
+  min-width: 0;
+}
+
+.summary-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--quiet);
+}
+
+.summary-value {
+  margin-top: 2px;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.summary-cell.lit .summary-value {
+  color: var(--stamp);
+}
+
+.summary-sub {
+  margin-top: 3px;
+  font-size: 11.5px;
+  color: var(--quiet);
+  line-height: 1.35;
+}
+
+/* Rubber stamps */
+.photo-stamp {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--stamp-bg);
+  border: 2.5px solid var(--stamp);
+  box-shadow: inset 0 0 0 2px var(--stamp-bg), inset 0 0 0 3.4px var(--stamp);
+  color: var(--stamp);
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  transform: rotate(-10deg) scale(0.55);
+  opacity: 0;
+  transition: opacity 160ms ease-out, transform 280ms cubic-bezier(0.2, 0.9, 0.3, 1.35);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.photo-stamp.show {
+  opacity: 1;
+  transform: rotate(-10deg) scale(1);
+}
+
+.hero-stamp {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  width: 102px;
+  height: 102px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: var(--stamp-bg);
+  border: 4px solid var(--stamp);
+  box-shadow: inset 0 0 0 3px var(--stamp-bg), inset 0 0 0 5px var(--stamp);
+  color: var(--stamp);
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  transform: rotate(-10deg) scale(0.6);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.hero-stamp.show {
+  animation: stampSlam 420ms cubic-bezier(0.22, 0.9, 0.3, 1.2) both;
+}
+
+.hero-stamp.is-all {
+  width: 112px;
+  height: 112px;
+  font-size: 24px;
+}
+
+@keyframes stampSlam {
+  0% { opacity: 0; transform: rotate(-12deg) scale(1.8); }
+  55% { opacity: 1; transform: rotate(-10deg) scale(0.94); }
+  75% { opacity: 1; transform: rotate(-10deg) scale(1.03); }
+  100% { opacity: 1; transform: rotate(-10deg) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-stamp.show {
+    animation: none;
+    opacity: 1;
+    transform: rotate(-10deg) scale(1);
+  }
+  .photo-stamp {
+    transition: opacity 160ms ease-out;
+  }
 }
 
 /* Routine list */
@@ -492,33 +608,37 @@ body {
 }
 
 .check-circle {
-  width: 24px;
-  height: 24px;
+  width: 28px;
+  height: 28px;
   border-radius: 999px;
   border: 1.8px solid var(--faint);
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background 150ms ease-out, border-color 150ms ease-out;
+  transition: background 150ms ease-out, border-color 150ms ease-out, transform 220ms cubic-bezier(0.2, 0.9, 0.3, 1.35), box-shadow 150ms ease-out;
+}
+
+.stamp-char {
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--stamp);
+  opacity: 0;
+  transform: scale(0.5) rotate(-18deg);
+  transition: opacity 140ms ease-out, transform 220ms cubic-bezier(0.2, 0.9, 0.3, 1.4);
 }
 
 .step-row.done .check-circle {
-  background: var(--ok);
-  border-color: var(--ok);
-  color: #FFFFFF;
+  background: var(--stamp-bg);
+  border: 2px solid var(--stamp);
+  box-shadow: inset 0 0 0 1.6px var(--stamp-bg), inset 0 0 0 2.8px var(--stamp);
+  transform: rotate(-8deg);
 }
 
-.check-circle svg {
-  width: 14px;
-  height: 14px;
-  opacity: 0;
-  transform: scale(0.7);
-  transition: opacity 150ms ease-out, transform 150ms ease-out;
-}
-
-.step-row.done .check-circle svg {
+.step-row.done .stamp-char {
   opacity: 1;
-  transform: scale(1);
+  transform: scale(1) rotate(0deg);
 }
 
 /* Weekly tracker */
@@ -576,8 +696,24 @@ body {
 }
 
 .day-dot.full {
-  background: var(--ok);
-  color: #FFFFFF;
+  background: var(--stamp-bg);
+  color: var(--stamp);
+  border: 2px solid var(--stamp);
+  box-shadow: inset 0 0 0 1.6px var(--stamp-bg), inset 0 0 0 2.8px var(--stamp);
+  font-size: 13.5px;
+  font-weight: 900;
+  transform: rotate(-8deg);
+}
+
+.day-cell.today .day-dot.full {
+  background: var(--stamp-bg);
+  border-color: var(--stamp);
+  color: var(--stamp);
+}
+
+.day-cell.full .day-label {
+  color: var(--stamp);
+  font-weight: 700;
 }
 
 /* Source footer */
@@ -624,6 +760,19 @@ body {
     <div class="today-badge" id="todayBadge">오늘 0 / 5</div>
   </header>
 
+  <div class="summary" aria-label="성공 요약">
+    <div class="summary-cell" id="streakCell">
+      <div class="summary-label">연속 성공</div>
+      <div class="summary-value" id="streakValue">0일</div>
+      <div class="summary-sub" id="streakSub">첫 성공 도전</div>
+    </div>
+    <div class="summary-cell">
+      <div class="summary-label">이번 주</div>
+      <div class="summary-value" id="weekValue">0 / 7일</div>
+      <div class="summary-sub">월~일 5동작 완료</div>
+    </div>
+  </div>
+
   <main class="grid">
     <section class="col">
       <div class="card">
@@ -631,6 +780,8 @@ body {
           <img id="stepImg" src="step1.jpg" alt="운동 동작 예시">
           <div class="photo-pill" id="stepCounter">1 / 5</div>
           <div class="photo-mode" id="stepMode">반복 · 1분</div>
+          <div class="photo-stamp" id="photoStamp" aria-hidden="true">완료</div>
+          <div class="hero-stamp" id="heroStamp" aria-hidden="true"><span id="heroStampText">완료</span></div>
         </div>
 
         <div class="step-head">
@@ -669,10 +820,9 @@ body {
             <button type="button" class="chip on" id="autoChip">자동 다음</button>
             <button type="button" class="chip on" id="midChip">30초 알림</button>
             <button type="button" class="chip on" id="soundChip">소리</button>
+            <button type="button" class="chip chip-test" id="testSoundBtn">소리 테스트</button>
           </div>
         </div>
-
-        <div class="complete-banner" id="completeBanner">오늘 5분 루틴 완료! 수고했어요.</div>
       </div>
     </section>
 
@@ -802,6 +952,8 @@ body {
   var midPlayed = false;
   var wakeLock = null;
   var audioCtx = null;
+  var audioBus = null;
+  var currentStamp = 'none';
 
   // Elements
   var stepImg = document.getElementById('stepImg');
@@ -822,11 +974,18 @@ body {
   var autoChip = document.getElementById('autoChip');
   var midChip = document.getElementById('midChip');
   var soundChip = document.getElementById('soundChip');
+  var testSoundBtn = document.getElementById('testSoundBtn');
   var stepList = document.getElementById('stepList');
   var weekGrid = document.getElementById('weekGrid');
   var todayBadge = document.getElementById('todayBadge');
-  var completeBanner = document.getElementById('completeBanner');
   var weekMeta = document.getElementById('weekMeta');
+  var photoStamp = document.getElementById('photoStamp');
+  var heroStamp = document.getElementById('heroStamp');
+  var heroStampText = document.getElementById('heroStampText');
+  var streakCell = document.getElementById('streakCell');
+  var streakValue = document.getElementById('streakValue');
+  var streakSub = document.getElementById('streakSub');
+  var weekValue = document.getElementById('weekValue');
 
   ringProgress.style.strokeDasharray = String(RING_CIRC);
 
@@ -835,51 +994,91 @@ body {
     try {
       var Ctx = window.AudioContext || window.webkitAudioContext;
       if (!Ctx) return null;
-      if (!audioCtx) audioCtx = new Ctx();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
+      if (!audioCtx) {
+        audioCtx = new Ctx();
+        // 컴프레서를 거쳐 클리핑 없이 더 크고 맑게 출력
+        var comp = audioCtx.createDynamicsCompressor();
+        comp.threshold.value = -8;
+        comp.knee.value = 8;
+        comp.ratio.value = 6;
+        comp.attack.value = 0.003;
+        comp.release.value = 0.2;
+        var master = audioCtx.createGain();
+        master.gain.value = 1.6;
+        comp.connect(master);
+        master.connect(audioCtx.destination);
+        audioBus = comp;
+      }
+      if (audioCtx.state === 'suspended') {
+        var res = audioCtx.resume();
+        if (res && res.catch) res.catch(function() {});
+      }
       return audioCtx;
     } catch (e) {
       return null;
     }
   }
 
-  function beep(freq, dur, vol, delay) {
+  // 한 음을 레이어로 재생 (triangle/sine 배음·높은 음역·큰 볼륨)
+  function tone(opts) {
     if (!optSound) return;
     var ctx = ensureAudio();
-    if (!ctx) return;
+    if (!ctx || !audioBus) return;
     try {
-      var t0 = ctx.currentTime + (delay || 0);
+      var t0 = ctx.currentTime + (opts.delay || 0);
+      var dur = opts.dur;
       var osc = ctx.createOscillator();
-      var gain = ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(freq, t0);
-      gain.gain.setValueAtTime(0.0001, t0);
-      gain.gain.exponentialRampToValueAtTime(vol || 0.14, t0 + 0.015);
-      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
+      var g = ctx.createGain();
+      osc.type = opts.type || 'triangle';
+      osc.frequency.setValueAtTime(opts.freq, t0);
+      if (opts.to) osc.frequency.exponentialRampToValueAtTime(opts.to, t0 + dur * 0.9);
+      var att = opts.attack || 0.008;
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(Math.max(0.0002, opts.vol), t0 + att);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(g);
+      g.connect(audioBus);
       osc.start(t0);
-      osc.stop(t0 + dur + 0.03);
+      osc.stop(t0 + dur + 0.05);
     } catch (e) {}
   }
 
+  // 맑은 벨 한 음: sine 기본 + triangle 배음 + 반짝이는 고음 배음, 긴 잔향
+  function bellTone(freq, dur, vol, delay) {
+    tone({ freq: freq, dur: dur, vol: vol, delay: delay, type: 'sine', attack: 0.004 });
+    tone({ freq: freq, dur: dur * 0.6, vol: vol * 0.55, delay: delay, type: 'triangle', attack: 0.004 });
+    tone({ freq: freq * 2.005, dur: dur * 0.65, vol: vol * 0.28, delay: delay, type: 'sine', attack: 0.004 });
+    tone({ freq: freq * 3.01, dur: dur * 0.32, vol: vol * 0.12, delay: delay, type: 'sine', attack: 0.004 });
+  }
+
+  // 시작: 선명한 상승 2음 (A5 → E6)
   function playStartChime() {
-    beep(587.33, 0.14, 0.12, 0);
-    beep(880, 0.22, 0.12, 0.11);
+    tone({ freq: 880, dur: 0.14, vol: 0.5, delay: 0, type: 'triangle', attack: 0.006 });
+    tone({ freq: 1760, dur: 0.1, vol: 0.2, delay: 0, type: 'sine', attack: 0.006 });
+    tone({ freq: 1318.51, dur: 0.3, vol: 0.55, delay: 0.13, type: 'triangle', attack: 0.006 });
+    tone({ freq: 2637.02, dur: 0.2, vol: 0.22, delay: 0.13, type: 'sine', attack: 0.006 });
   }
+
+  // 30초 알림: "띠링!" 벨 (C6 맑은 어택 → G6 밝은 울림, 긴 잔향)
   function playMidChime() {
-    beep(659.25, 0.16, 0.14, 0);
-    beep(659.25, 0.16, 0.14, 0.18);
-    try { navigator.vibrate && navigator.vibrate([80, 60, 80]); } catch (e) {}
+    bellTone(1046.5, 0.2, 0.52, 0);
+    bellTone(1567.98, 0.45, 0.58, 0.12);
+    try { navigator.vibrate && navigator.vibrate([90, 60, 240]); } catch (e) {}
   }
+
+  // 3·2·1 카운트다운: 또렷한 비프 (A5, 0.11초)
   function playTick() {
-    beep(523.25, 0.08, 0.09, 0);
+    tone({ freq: 880, dur: 0.11, vol: 0.45, delay: 0, type: 'triangle', attack: 0.005 });
+    tone({ freq: 1760, dur: 0.08, vol: 0.2, delay: 0, type: 'sine', attack: 0.005 });
   }
+
+  // 완료: 경쾌한 상승 4음 차임 (C6 → E6 → G6 → C7)
   function playDoneChime() {
-    beep(523.25, 0.16, 0.13, 0);
-    beep(659.25, 0.16, 0.13, 0.12);
-    beep(783.99, 0.34, 0.14, 0.24);
-    try { navigator.vibrate && navigator.vibrate([120, 70, 120]); } catch (e) {}
+    bellTone(1046.5, 0.18, 0.5, 0);
+    bellTone(1318.51, 0.18, 0.5, 0.1);
+    bellTone(1567.98, 0.2, 0.52, 0.2);
+    bellTone(2093, 0.5, 0.58, 0.3);
+    try { navigator.vibrate && navigator.vibrate([180, 80, 180, 80, 260]); } catch (e) {}
   }
 
   async function requestWake() {
@@ -971,6 +1170,28 @@ body {
       startPauseLabel.textContent = '시작';
       playIcon.innerHTML = '<path d="M6 4l15 8-15 8z"/>';
     }
+    updateStamp();
+  }
+
+  function updateStamp(forceAnim) {
+    var ds = todayStr();
+    var st = STEPS[currentIndex];
+    var allDone = countDone(ds) === STEPS.length;
+    var stepDone = isStepDone(ds, st.id);
+    var state = allDone ? 'all' : (((phase === 'finished' || phase === 'prep') && stepDone) ? 'done' : 'none');
+
+    photoStamp.classList.toggle('show', stepDone && state === 'none');
+
+    if (state !== currentStamp || forceAnim) {
+      currentStamp = state;
+      heroStamp.classList.remove('show', 'is-all');
+      if (state !== 'none') {
+        heroStampText.innerHTML = state === 'all' ? '오늘<br>성공!' : '완료';
+        heroStamp.classList.toggle('is-all', state === 'all');
+        void heroStamp.offsetWidth;
+        heroStamp.classList.add('show');
+      }
+    }
   }
 
   function renderList() {
@@ -978,7 +1199,6 @@ body {
     var doneCnt = countDone(ds);
     todayBadge.textContent = doneCnt === STEPS.length ? '오늘 완료 5 / 5' : '오늘 ' + doneCnt + ' / 5';
     todayBadge.classList.toggle('all-done', doneCnt === STEPS.length);
-    completeBanner.classList.toggle('show', doneCnt === STEPS.length);
 
     stepList.innerHTML = '';
     STEPS.forEach(function(st, idx) {
@@ -991,8 +1211,8 @@ body {
           '<div class="step-row-title">' + st.id + '. ' + st.title + '</div>' +
           '<div class="step-row-sub">' + st.mode + (st.crossLegs ? ' · 30초 교대' : '') + '</div>' +
         '</div>' +
-        '<button type="button" class="check-btn" aria-label="' + st.title + ' 완료 체크">' +
-          '<span class="check-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>' +
+        '<button type="button" class="check-btn" aria-label="' + st.title + ' 완료 체크" aria-pressed="' + (done ? 'true' : 'false') + '">' +
+          '<span class="check-circle"><span class="stamp-char">완</span></span>' +
         '</button>';
 
       row.addEventListener('click', function() {
@@ -1009,6 +1229,49 @@ body {
 
       stepList.appendChild(row);
     });
+    updateStamp();
+  }
+
+  function renderSummary() {
+    var streak = calcStreak();
+    var weekFull = calcWeekFull();
+    var todayFull = countDone(todayStr()) === STEPS.length;
+
+    streakValue.textContent = streak + '일';
+    streakCell.classList.toggle('lit', streak > 0);
+    if (streak === 0) {
+      streakSub.textContent = '첫 성공 도전';
+    } else if (todayFull) {
+      streakSub.textContent = '오늘도 이어가는 중';
+    } else {
+      streakSub.textContent = '오늘 하면 ' + (streak + 1) + '일!';
+    }
+    weekValue.textContent = weekFull + ' / 7일';
+  }
+
+  function calcStreak() {
+    var d = new Date();
+    if (countDone(dateKey(d)) !== STEPS.length) {
+      d.setDate(d.getDate() - 1);
+    }
+    var n = 0;
+    while (n < 400 && countDone(dateKey(d)) === STEPS.length) {
+      n++;
+      d.setDate(d.getDate() - 1);
+    }
+    return n;
+  }
+
+  function calcWeekFull() {
+    var now = new Date();
+    var dow = (now.getDay() + 6) % 7;
+    var monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - dow);
+    var full = 0;
+    for (var i = 0; i < 7; i++) {
+      var d = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + i);
+      if (countDone(dateKey(d)) === STEPS.length) full++;
+    }
+    return full;
   }
 
   function renderWeek() {
@@ -1024,18 +1287,21 @@ body {
       var d = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + i);
       var ds = dateKey(d);
       var cnt = countDone(ds);
-      if (cnt === STEPS.length) fullDays++;
+      var full = cnt === STEPS.length;
+      if (full) fullDays++;
 
       var cell = document.createElement('div');
-      cell.className = 'day-cell' + (ds === today ? ' today' : '');
-      var dotCls = 'day-dot' + (cnt === STEPS.length ? ' full' : (cnt > 0 ? ' partial' : ''));
-      var dotText = cnt === STEPS.length ? '✓' : (cnt > 0 ? String(cnt) : String(d.getDate()));
+      cell.className = 'day-cell' + (ds === today ? ' today' : '') + (full ? ' full' : '');
+      var dotCls = 'day-dot' + (full ? ' full' : (cnt > 0 ? ' partial' : ''));
+      var dotText = full ? '✓' : (cnt > 0 ? String(cnt) : String(d.getDate()));
       cell.innerHTML =
         '<span class="day-label">' + names[i] + '</span>' +
         '<span class="' + dotCls + '">' + dotText + '</span>';
+      if (full) cell.querySelector('.day-dot').setAttribute('aria-label', names[i] + '요일 5동작 성공');
       weekGrid.appendChild(cell);
     }
-    weekMeta.textContent = fullDays > 0 ? ('이번 주 ' + fullDays + '일 완료') : '오늘부터 차곡차곡';
+    weekMeta.textContent = fullDays > 0 ? ('이번 주 ' + fullDays + '일 성공') : '오늘부터 차곡차곡';
+    renderSummary();
   }
 
   function stopLoop() {
@@ -1176,10 +1442,29 @@ body {
     renderChips();
   });
 
+  testSoundBtn.addEventListener('click', function() {
+    if (!optSound) {
+      optSound = true;
+      lsSet('pr_opt_sound', '1');
+      renderChips();
+    }
+    ensureAudio();
+    playMidChime();
+    setTimeout(function() { playDoneChime(); }, 850);
+  });
+
+  // 첫 터치에서 오디오를 깨워 둠 (모바일 WebView 자동재생 제한 대응)
+  document.addEventListener('pointerdown', function() {
+    if (optSound) ensureAudio();
+  }, { passive: true });
+
   document.addEventListener('visibilitychange', function() {
-    if (!document.hidden && (phase === 'running' || phase === 'prep')) {
-      tick();
-      requestWake();
+    if (!document.hidden) {
+      if (optSound) ensureAudio();
+      if (phase === 'running' || phase === 'prep') {
+        tick();
+        requestWake();
+      }
     }
   });
 

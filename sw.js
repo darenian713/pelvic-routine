@@ -1,5 +1,5 @@
 /* 골반 교정 5분 루틴 - 정적 자산 오프라인 캐시 서비스 워커 */
-const CACHE_NAME = 'pelvic-routine-v1';
+const CACHE_NAME = 'pelvic-routine-v2';
 
 const ASSETS = [
   './',
